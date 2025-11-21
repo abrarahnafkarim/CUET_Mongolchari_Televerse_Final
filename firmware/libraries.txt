@@ -1,0 +1,87 @@
+# Required Arduino Libraries for IOTrix 2025 Dining System
+# Install these via Arduino Library Manager or manually
+
+# ============================================================================
+# CORE LIBRARIES (Built-in with ESP32 Arduino Core)
+# ============================================================================
+# - WiFi (ESP32 core)
+# - HTTPClient (ESP32 core)
+# - SPIFFS (ESP32 core)
+# - esp_camera (ESP32 core)
+# - mbedtls (ESP32 core)
+
+# ============================================================================
+# EXTERNAL LIBRARIES (Install via Library Manager)
+# ============================================================================
+
+# OLED Display Driver
+# Install ONE of these based on your display:
+Adafruit SSD1306 by Adafruit    # For SSD1306 OLED
+# OR
+# Adafruit SH1106 by Adafruit   # For SH1106 OLED (if needed)
+
+# Graphics Library (required by Adafruit displays)
+Adafruit GFX Library by Adafruit
+
+# RFID Reader
+MFRC522 by GithubCommunity       # For MFRC522 RFID module
+
+# Keypad
+Keypad by Mark Stanley, Alexander Brevig   # Matrix keypad library
+
+# JSON Parsing
+ArduinoJson by Benoit Blanchon   # Version 6.x
+
+# Base64 Encoding (for image upload)
+# ESP32 includes base64, but if missing, install:
+# base64 by Densaugeo
+
+# ============================================================================
+# INSTALLATION INSTRUCTIONS
+# ============================================================================
+
+# Option 1: Arduino IDE Library Manager
+# 1. Open Arduino IDE
+# 2. Go to Sketch -> Include Library -> Manage Libraries
+# 3. Search for each library name above and click Install
+
+# Option 2: PlatformIO (Recommended)
+# Add to platformio.ini:
+#
+# lib_deps = 
+#     adafruit/Adafruit SSD1306@^2.5.7
+#     adafruit/Adafruit GFX Library@^1.11.3
+#     miguelbalboa/MFRC522@^1.4.10
+#     chris--a/Keypad@^3.1.1
+#     bblanchon/ArduinoJson@^6.21.3
+
+# ============================================================================
+# ESP32 BOARD SUPPORT
+# ============================================================================
+
+# Add ESP32 board support:
+# File -> Preferences -> Additional Boards Manager URLs:
+# https://dl.espressif.com/dl/package_esp32_index.json
+#
+# Then install "esp32 by Espressif Systems" from Boards Manager
+
+# ============================================================================
+# NOTES
+# ============================================================================
+
+# - All libraries are compatible with ESP32
+# - ArduinoJson v6 syntax is different from v5 (use v6+)
+# - MFRC522 library supports both SPI and I2C versions
+# - Keypad library is configurable for any matrix size
+# - ESP32-CAM camera driver is built-in with ESP32 core
+
+# ============================================================================
+# TROUBLESHOOTING
+# ============================================================================
+
+# If you encounter compilation errors:
+# 1. Ensure ESP32 board package is version 2.0.0 or higher
+# 2. Check that all libraries are up to date
+# 3. Verify board selection: Tools -> Board -> ESP32 Arduino -> AI Thinker ESP32-CAM
+# 4. Set partition scheme: Tools -> Partition Scheme -> Huge APP (3MB No OTA)
+

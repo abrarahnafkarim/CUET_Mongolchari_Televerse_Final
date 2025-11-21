@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IOTrix 2025 - Manager Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <h1>🍽️ IOTrix 2025 - Dining System</h1>
+            <div class="header-info">
+                <span id="current-time"></span>
+                <span id="manager-name" class="hidden"></span>
+                <button id="logout-btn" class="btn btn-secondary hidden">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Login Section -->
+    <section id="login-section" class="container">
+        <div class="login-box">
+            <h2>Manager Login</h2>
+            <p>Enter your PIN to access the dashboard</p>
+            <div class="form-group">
+                <input type="password" id="pin-input" placeholder="Enter PIN" maxlength="8">
+            </div>
+            <button id="login-btn" class="btn btn-primary">Login</button>
+            <div id="login-error" class="error-message hidden"></div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard-section" class="container hidden">
+        
+        <!-- Statistics Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="stat-total-students">0</div>
+                    <div class="stat-label">Total Students</div>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="stat-active-students">0</div>
+                    <div class="stat-label">Active Students</div>
+                </div>
+            </div>
+            
+            <div class="stat-card success">
+                <div class="stat-icon">🍽️</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="stat-today-approved">0</div>
+                    <div class="stat-label">Approved Today</div>
+                </div>
+            </div>
+            
+            <div class="stat-card danger">
+                <div class="stat-icon">❌</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="stat-today-denied">0</div>
+                    <div class="stat-label">Denied Today</div>
+                </div>
+            </div>
+            
+            <div class="stat-card warning">
+                <div class="stat-icon">⚠️</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="stat-today-suspicious">0</div>
+                    <div class="stat-label">Suspicious Attempts</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="actions">
+            <button id="refresh-btn" class="btn btn-primary">🔄 Refresh</button>
+            <button id="filter-all" class="btn btn-secondary active">All</button>
+            <button id="filter-approved" class="btn btn-success">Approved</button>
+            <button id="filter-denied" class="btn btn-danger">Denied</button>
+        </div>
+
+        <!-- Transactions Table -->
+        <div class="table-container">
+            <h2>Recent Transactions</h2>
+            <table id="transactions-table">
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Student ID</th>
+                        <th>Name</th>
+                        <th>Meal Slot</th>
+                        <th>Decision</th>
+                        <th>Reason</th>
+                        <th>Factors</th>
+                        <th>Tokens Left</th>
+                    </tr>
+                </thead>
+                <tbody id="transactions-tbody">
+                    <tr>
+                        <td colspan="8" class="loading">Loading transactions...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination">
+            <span id="transaction-count">Total: 0 transactions</span>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 IOTrix - Tokenless Dining Management System</p>
+            <p>Built for Industrial Techathon 2025</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="app.js"></script>
+</body>
+</html>
+
